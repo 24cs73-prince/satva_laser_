@@ -166,27 +166,49 @@
   font-size: var(--fs-small);
 }
 .matrix-table th {
-  color: var(--brass);
+  color: var(--brass-deep);
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-weight: 600;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line-strong);
 }
-.matrix-table td { color: var(--ivory-dim); }
+/* Table lives in a light/parchment section — use dark ink text for contrast */
+.matrix-table td {
+  color: var(--espresso);
+  font-weight: 500;
+}
+/* First column = material name: strongest contrast, so it never washes out */
+.matrix-table tbody td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
 .matrix-table tr:hover td {
-  background: var(--glass);
-  color: var(--ivory);
+  background: rgba(198, 161, 91, 0.12);
+  color: var(--ink);
 }
 .matrix-table .check {
   color: var(--sage);
   font-weight: 700;
 }
 .matrix-table .dash {
-  color: rgba(236, 228, 211, 0.2);
+  color: rgba(58, 36, 21, 0.28);
 }
 
 @media (max-width: 768px) {
   .matrix-table { font-size: var(--fs-xs); }
   .matrix-table th, .matrix-table td { padding: 10px 12px; }
   .workflow-step::after { display: none; }
+}
+
+/* CTA rhythm — even spacing between eyebrow, heading and lede */
+.cta-section .eyebrow {
+  display: block;
+  margin-bottom: 18px;
+}
+.cta-section h2 {
+  margin-top: 0;
+}
+.cta-section .cta-buttons {
+  margin-top: 48px;
 }
