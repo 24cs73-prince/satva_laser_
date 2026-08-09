@@ -122,7 +122,7 @@ browser's device toolbar) for the mobile-only items.
 - [ ] Item count survives moving between pages
 - [ ] "Send Inquiry via WhatsApp" opens WhatsApp with all items pre-filled
 
-**WhatsApp buttons** (all should open WhatsApp to +91 99094 30941 with a pre-written message)
+**WhatsApp buttons** (all should open WhatsApp to +91 97370 72805 with a pre-written message)
 - [ ] Floating green WhatsApp button (bottom corner, every page)
 - [ ] Home "WhatsApp Us" CTA
 - [ ] Products "Discuss Custom Order" + per-product WhatsApp enquire button

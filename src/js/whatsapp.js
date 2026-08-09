@@ -2,7 +2,7 @@
    SATVA LASER — WhatsApp Integration
    ═══════════════════════════════════════════════════════ */
 
-const WA_NUMBER = '919909430941';
+const WA_NUMBER = '919737072805';
 const WA_BASE = `https://wa.me/${WA_NUMBER}`;
 
 export function waLink(message) {
