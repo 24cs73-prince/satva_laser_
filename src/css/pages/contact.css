@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   SATVA LASER — Contact Page
+   SATVA LASER — Contact Page (light industrial)
    ═══════════════════════════════════════════════════════ */
 
 .contact-split {
@@ -24,32 +24,33 @@
 }
 .form-group label {
   font-size: var(--fs-xs);
-  color: var(--brass);
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-weight: 600;
+  font-weight: 700;
 }
 .form-group input,
 .form-group textarea,
 .form-group select {
   padding: 14px 18px;
   border-radius: var(--radius-sm);
-  background: var(--glass);
-  border: 1px solid var(--line);
-  color: var(--ivory);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
   font-size: var(--fs-small);
+  font-family: var(--font-sans);
   transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
   outline: none;
 }
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-  border-color: var(--brass);
-  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgba(236, 228, 211, 0.3);
+  color: var(--muted);
 }
 .form-group textarea {
   min-height: 140px;
@@ -57,14 +58,14 @@
 }
 .form-group select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c6a15b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23777c82' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
   padding-right: 40px;
 }
 .form-group select option {
-  background: var(--ink);
-  color: var(--ivory);
+  background: #fff;
+  color: var(--ink);
 }
 .form-row {
   display: grid;
@@ -88,11 +89,11 @@
   height: 100%;
   min-height: 400px;
   border: none;
-  filter: saturate(0.3) brightness(0.7) contrast(1.1);
+  filter: grayscale(0.3);
   transition: filter var(--duration-normal);
 }
 .contact-map:hover iframe {
-  filter: saturate(0.6) brightness(0.8) contrast(1.05);
+  filter: grayscale(0);
 }
 
 /* Info Cards Row */
@@ -117,19 +118,21 @@
   justify-content: space-between;
   width: 100%;
   padding: 22px 0;
-  color: var(--parchment);
-  font-family: var(--font-serif);
-  font-style: italic;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
   font-size: 1.1rem;
+  letter-spacing: -0.01em;
   text-align: left;
   cursor: pointer;
   transition: color var(--duration-fast);
 }
-.faq-question:hover { color: var(--brass); }
+.faq-question:hover { color: var(--accent); }
 .faq-question svg {
   width: 18px;
   height: 18px;
-  stroke: var(--brass);
+  stroke: var(--accent);
   fill: none;
   stroke-width: 2;
   transition: transform var(--duration-normal) var(--ease-out);
@@ -148,7 +151,7 @@
 }
 .faq-answer p {
   font-size: var(--fs-small);
-  color: var(--ivory-dim);
+  color: var(--body);
   line-height: 1.65;
 }
 
@@ -160,26 +163,27 @@
   margin-top: 24px;
 }
 .hours-card {
-  background: var(--glass);
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   padding: 18px;
   text-align: center;
-  transition: border-color var(--duration-fast);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
 }
-.hours-card:hover { border-color: var(--brass); }
+.hours-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
 .hours-card .day {
   font-size: var(--fs-xs);
-  color: var(--brass);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 6px;
 }
 .hours-card .time {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
   font-size: 1rem;
-  color: var(--parchment);
+  color: var(--ink);
 }
-.hours-card.closed .time { color: var(--ember); }
+.hours-card.closed .time { color: var(--accent); }

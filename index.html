@@ -12,19 +12,11 @@
 
 <!-- LOADER -->
 <div id="loader" class="loader" aria-hidden="true">
-  <div class="loader-panel left"></div><div class="loader-panel right"></div>
-  <div class="lattice-bg"></div>
   <div class="loader-inner">
-    <div class="loader-glow"></div>
-    <div class="loader-mark-wrap">
-      <svg class="loader-mark" viewBox="0 0 200 200"><path id="loaderPath" d="M100 8 L192 100 L100 192 L8 100 Z M100 54 L146 100 L100 146 L54 100 Z"/></svg>
-      <div class="loader-spark" id="loaderSpark"></div>
-    </div>
-    <div class="loader-word serif">Satva Laser</div>
-    <div class="loader-tagline serif" style="width:0;overflow:hidden;">Cutting with Precision</div>
-    <div class="loader-sub">Precision Metal Craft — <span id="loaderPct">0</span>%</div>
+    <svg class="loader-mark" viewBox="0 0 200 200"><path d="M100 8 L192 100 L100 192 L8 100 Z M100 54 L146 100 L100 146 L54 100 Z"/></svg>
+    <div class="loader-word">Satva Laser</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
   </div>
-  <div class="loader-progress"><div class="loader-progress-fill"></div></div>
 </div>
 
 <div class="scroll-progress"></div>
@@ -63,105 +55,46 @@
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="eyebrow">Precision Laser Cutting · Gota, Ahmedabad</span>
-        <h1 class="serif">Steel, cut until it lets the <em>light</em> through.</h1>
-        <p class="lead">Seven years of turning heavy-gauge metal into jaali screens, murals and fittings — precise to the millimetre, finished by hand.</p>
+        <h1>Precision laser-cut metal, <em>engineered</em> to spec.</h1>
+        <p class="lead">A trusted fabrication factory in Ahmedabad cutting MS, SS, aluminium, MDF and Corten steel — from architectural jaali screens to custom industrial parts, finished in-house.</p>
         <div class="hero-ctas">
-          <a class="btn-primary" href="products.html">View the Collection <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a>
-          <a class="btn-ghost" href="contact.html">Start a Commission</a>
+          <a class="btn-primary" href="products.html">View Our Work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a>
+          <a class="btn-ghost" href="contact.html">Request a Quote</a>
         </div>
         <div class="stat-row">
-          <div class="stat-card"><div class="num serif">7+ Yrs</div><div class="lbl">Precision metal craft</div></div>
-          <div class="stat-card"><div class="num serif">Heavy Gauge</div><div class="lbl">Metal handled daily</div></div>
-          <div class="stat-card"><div class="num serif">In-House</div><div class="lbl">Design, cut &amp; finish</div></div>
+          <div class="stat-card"><div class="num">7+ Yrs</div><div class="lbl">Precision metal craft</div></div>
+          <div class="stat-card"><div class="num">6000 W</div><div class="lbl">Fiber laser power</div></div>
+          <div class="stat-card"><div class="num">In-House</div><div class="lbl">Design, cut &amp; finish</div></div>
         </div>
       </div>
       <div class="hero-visual">
-        <div class="medallion">
-          <svg class="rays" viewBox="0 0 200 200" id="rayBurst"></svg>
-          <div class="frame"><img src="/images/gallery/jaali-partition.png" alt="Laser-cut jaali partition"></div>
-          <div class="caption serif">Jaali Partition · Living Room</div>
+        <div class="hero-image">
+          <img src="/images/gallery/jaali-partition.png" alt="Laser-cut stainless steel jaali partition">
+          <span class="hero-image-cap">Laser-cut jaali · Stainless steel</span>
         </div>
       </div>
     </div>
   </div>
-  <div class="collab-strip"><div class="collab-track"><span>Hoteliers</span><span>Architects</span><span>Artists</span><span>Interior Studios</span><span>Homeowners</span><span>Ahmedabad &amp; Beyond</span><span>Hoteliers</span><span>Architects</span><span>Artists</span><span>Interior Studios</span><span>Homeowners</span><span>Ahmedabad &amp; Beyond</span></div></div>
 </section>
 
-<!-- ═══ CANVAS SEQUENCE WITH IMMERSIVE FLOATING HUD OVERLAYS ═══ -->
-<div class="canvas-sequence-section">
-  <div class="canvas-sticky">
-    <canvas id="sequenceCanvas"></canvas>
-    
-    <div class="canvas-preloader">
-      <div class="canvas-preloader-bar"><div class="canvas-preloader-fill"></div></div>
-      <div class="canvas-preloader-text">Loading cinematic…</div>
-    </div>
-    
-    <div class="canvas-overlays-container">
-      <!-- Slide 1 -->
-      <div class="hud-slide" id="hud1">
-        <div class="hud-left">
-          <span class="hud-eyebrow">01 / PROCESS</span>
-          <h2 class="serif">The digital blueprint.</h2>
-          <p>Precision vectors translated into high-energy fiber laser paths.</p>
-        </div>
-        <div class="hud-right">
-          <div class="hud-card">
-            <div class="hud-card-header"><span class="dot-live"></span>LASER CONTROL</div>
-            <div class="hud-card-body">
-              <div class="hud-row"><span>COORDINATES</span><span class="brass-text font-mono">X: 182.49 Y: 720.01</span></div>
-              <div class="hud-row"><span>TOLERANCE</span><span class="brass-text font-mono">± 0.05 mm</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 2 -->
-      <div class="hud-slide" id="hud2">
-        <div class="hud-left">
-          <div class="hud-card">
-            <div class="hud-card-header">SPECIFICATION</div>
-            <div class="hud-card-body">
-              <div class="hud-row"><span>MAX THICKNESS</span><span class="brass-text font-mono">MS 22mm / SS 16mm</span></div>
-              <div class="hud-row"><span>LASER POWER</span><span class="brass-text font-mono">6000 Watts</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="hud-right">
-          <span class="hud-eyebrow">02 / CAPACITY</span>
-          <h2 class="serif">Heavy gauge sheets.</h2>
-          <p>Handling thicknesses other workshops avoid, without compromising clean edges.</p>
-        </div>
-      </div>
-
-      <!-- Slide 3 -->
-      <div class="hud-slide" id="hud3">
-        <div class="hud-left">
-          <span class="hud-eyebrow">03 / ARTISTRY</span>
-          <h2 class="serif">Hand-polished finishing.</h2>
-          <p>PVD coatings in gold and chrome, or hand-brushed matte surfaces.</p>
-        </div>
-        <div class="hud-right">
-          <div class="floating-finishes">
-            <div class="finish-tag">MATTE</div>
-            <div class="finish-tag">GLOSSY</div>
-            <div class="finish-tag">BRUSHED</div>
-            <div class="finish-tag">GOLD PVD</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 4 -->
-      <div class="hud-slide" id="hud4">
-        <div class="hud-center">
-          <span class="hud-eyebrow">04 / THE FACTORY</span>
-          <h2 class="serif">Satva Laser Studio.</h2>
-          <p>Built one cut at a time in Gota, Ahmedabad. Quality over volume, since day one.</p>
-        </div>
-      </div>
+<!-- ═══ SPECS BAND (factory capability at a glance) ═══ -->
+<section class="specs-band" aria-label="Factory capabilities">
+  <div class="specs-image">
+    <img src="/images/brochure/ChatGPT Image Jul 18, 2026, 01_48_04 PM - Copy.png" alt="Satva Laser factory floor in Gota, Ahmedabad">
+  </div>
+  <div class="specs-content">
+    <span class="eyebrow">The Factory</span>
+    <h2>Built for precision, at scale.</h2>
+    <p>A single, fully-equipped floor in Gota, Ahmedabad — where every job is designed, cut and finished under one roof. No outsourcing, no guesswork.</p>
+    <div class="spec-list">
+      <div class="spec-item"><span class="spec-label">Cutting Tolerance</span><span class="spec-value">± 0.05 mm</span></div>
+      <div class="spec-item"><span class="spec-label">Max Thickness</span><span class="spec-value">MS 22 mm · SS 16 mm</span></div>
+      <div class="spec-item"><span class="spec-label">Laser Power</span><span class="spec-value">6000 Watts (Fiber)</span></div>
+      <div class="spec-item"><span class="spec-label">Materials</span><span class="spec-value">MS · SS · Aluminium · MDF · Corten</span></div>
+      <div class="spec-item"><span class="spec-label">Finishing</span><span class="spec-value">Matte · Glossy · PVD · PU</span></div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ═══ CAPABILITIES ═══ -->
 <section id="capabilities">
@@ -292,8 +225,8 @@ window.__pageInit = function() {
       <div class="gal-item${i === 0 ? ' tall' : ''}">
         <img src="${p.image}" alt="${p.name}" loading="lazy">
         ${p.badge === 'bestseller' ? '<span class="badge">Best Seller</span>' : ''}
-        ${p.badge === 'new' ? '<span class="badge" style="background:var(--ember)">New</span>' : ''}
-        <div class="cap"><div class="t serif">${p.name}</div><div class="s">${p.category}</div></div>
+        ${p.badge === 'new' ? '<span class="badge" style="background:var(--charcoal)">New</span>' : ''}
+        <div class="cap"><div class="t">${p.name}</div><div class="s">${p.category}</div></div>
         <div class="inquiry-overlay"><button class="btn-outline" data-product-id="${p.id}">Add to Inquiry</button></div>
       </div>
     `).join('');

@@ -1,10 +1,6 @@
 /* ═══════════════════════════════════════════════════════
-   SATVA LASER — Services Page
+   SATVA LASER — Services Page (light industrial)
    ═══════════════════════════════════════════════════════ */
-
-.services-hero {
-  background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
-}
 
 /* Service Cards */
 .service-cards {
@@ -13,21 +9,26 @@
   gap: 24px;
 }
 .service-card {
-  background: var(--glass);
+  background: #fff;
   border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: all var(--duration-normal) var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
 }
 .service-card:hover {
-  border-color: var(--brass);
-  transform: translateY(-6px);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 .service-card-visual {
   position: relative;
   height: 220px;
   overflow: hidden;
+  background: var(--bg-alt);
 }
 .service-card-visual img {
   width: 100%;
@@ -35,38 +36,39 @@
   object-fit: cover;
   transition: transform 0.6s var(--ease-out);
 }
-.service-card:hover .service-card-visual img { transform: scale(1.08); }
-.service-card-visual::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, var(--ink) 0%, transparent 60%);
-}
+.service-card:hover .service-card-visual img { transform: scale(1.06); }
 .service-card-visual .service-num {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 3rem;
-  color: var(--brass);
-  opacity: 0.3;
+  top: 16px;
+  right: 18px;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: #fff;
   z-index: 2;
   line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 .service-card-body {
   padding: 30px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 .service-card-body h3 {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.6rem;
-  color: var(--parchment);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
   margin-bottom: 12px;
 }
 .service-card-body p {
   font-size: var(--fs-small);
-  color: var(--ivory-dim);
+  color: var(--body);
   line-height: 1.65;
   margin-bottom: 20px;
 }
@@ -78,20 +80,21 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 0;
+  padding: 9px 0;
   border-bottom: 1px solid var(--line);
   font-size: var(--fs-small);
-  color: var(--ivory-dim);
+  color: var(--body);
 }
 .service-features li:last-child { border-bottom: none; }
 .service-features li svg {
   width: 16px;
   height: 16px;
-  stroke: var(--brass);
+  stroke: var(--accent);
   fill: none;
-  stroke-width: 2;
+  stroke-width: 2.4;
   flex-shrink: 0;
 }
+.service-card-body .btn-primary { margin-top: auto; }
 
 /* Process Workflow */
 .workflow-steps {
@@ -120,35 +123,36 @@
   width: 64px;
   height: 64px;
   margin: 0 auto 20px;
-  border-radius: 50%;
-  background: var(--glass);
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
   border: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--duration-normal);
+  transition: border-color var(--duration-normal), background var(--duration-normal);
 }
 .workflow-step:hover .step-icon {
-  border-color: var(--brass);
-  background: var(--glass-hover);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .workflow-step .step-icon svg {
   width: 28px;
   height: 28px;
-  stroke: var(--brass);
+  stroke: var(--accent);
   fill: none;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
 }
 .workflow-step h4 {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
   font-size: 1.1rem;
-  color: var(--parchment);
+  color: var(--ink);
   margin-bottom: 8px;
 }
 .workflow-step p {
   font-size: var(--fs-xs);
-  color: var(--ivory-dim);
+  color: var(--body);
   line-height: 1.5;
 }
 
@@ -157,6 +161,10 @@
   width: 100%;
   border-collapse: collapse;
   margin-top: 32px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 .matrix-table th,
 .matrix-table td {
@@ -166,33 +174,33 @@
   font-size: var(--fs-small);
 }
 .matrix-table th {
-  color: var(--brass-deep);
+  color: var(--accent);
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-weight: 700;
   border-bottom: 1px solid var(--line-strong);
+  background: var(--bg-alt);
 }
-/* Table lives in a light/parchment section — use dark ink text for contrast */
 .matrix-table td {
-  color: var(--espresso);
+  color: var(--body);
   font-weight: 500;
 }
-/* First column = material name: strongest contrast, so it never washes out */
 .matrix-table tbody td:first-child {
   color: var(--ink);
   font-weight: 700;
 }
+.matrix-table tbody tr:last-child td { border-bottom: none; }
 .matrix-table tr:hover td {
-  background: rgba(198, 161, 91, 0.12);
+  background: var(--bg-alt);
   color: var(--ink);
 }
 .matrix-table .check {
-  color: var(--sage);
+  color: var(--check);
   font-weight: 700;
 }
 .matrix-table .dash {
-  color: rgba(58, 36, 21, 0.28);
+  color: var(--line-strong);
 }
 
 @media (max-width: 768px) {

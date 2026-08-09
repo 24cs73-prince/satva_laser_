@@ -74,17 +74,17 @@ function showAddedFeedback(name) {
     toast.id = 'cart-toast';
     toast.style.cssText = `
       position:fixed; bottom:90px; right:30px; z-index:9000;
-      background:rgba(20,16,11,0.95); backdrop-filter:blur(12px);
-      border:1px solid rgba(198,161,91,0.3); border-radius:14px;
-      padding:14px 22px; color:#ece4d3; font-size:0.86rem;
+      background:#1c1c1e;
+      border:1px solid rgba(255,255,255,0.12); border-radius:8px;
+      padding:14px 22px; color:#f3f4f5; font-size:0.86rem;
       transform:translateY(20px); opacity:0;
-      transition:all 0.4s cubic-bezier(0.22,1,0.36,1);
+      transition:all 0.35s cubic-bezier(0.22,1,0.36,1);
       font-family:'Manrope',sans-serif;
-      box-shadow:0 12px 40px rgba(0,0,0,0.5);
+      box-shadow:0 12px 40px rgba(0,0,0,0.25);
     `;
     document.body.appendChild(toast);
   }
-  toast.innerHTML = `<span style="color:#c6a15b;">✓</span> <strong>${name}</strong> added to inquiry`;
+  toast.innerHTML = `<span style="color:#e8531c;">✓</span> <strong>${name}</strong> added to inquiry`;
   requestAnimationFrame(() => {
     toast.style.opacity = '1';
     toast.style.transform = 'translateY(0)';

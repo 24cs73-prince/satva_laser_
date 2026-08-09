@@ -1,11 +1,10 @@
 /* ═══════════════════════════════════════════════════════
-   SATVA LASER — Gallery Page
+   SATVA LASER — Gallery Page (light industrial)
    ═══════════════════════════════════════════════════════ */
 
 .gallery-masonry {
   columns: 2;
   column-gap: 16px;
-  perspective: 1800px;
 }
 @media (min-width: 700px) { .gallery-masonry { columns: 3; } }
 @media (min-width: 1100px) { .gallery-masonry { columns: 4; } }
@@ -14,30 +13,30 @@
   break-inside: avoid;
   margin-bottom: 16px;
   position: relative;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--line);
   cursor: pointer;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
   transition: transform var(--duration-normal) var(--ease-out),
-              border-color var(--duration-normal);
+              border-color var(--duration-normal),
+              box-shadow var(--duration-normal);
 }
 .gallery-item:hover {
-  border-color: var(--brass);
+  border-color: var(--line-strong);
   transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 .gallery-item img {
   width: 100%;
   display: block;
   transition: transform 0.6s var(--ease-out);
 }
-.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item:hover img { transform: scale(1.05); }
 
 .gallery-item .gallery-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(20,16,11,0.92) 0%, rgba(20,16,11,0.3) 40%, transparent 100%);
+  background: linear-gradient(0deg, rgba(20,22,25,0.9) 0%, rgba(20,22,25,0.28) 42%, transparent 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -47,16 +46,19 @@
 }
 .gallery-item:hover .gallery-overlay { opacity: 1; }
 .gallery-overlay .gallery-title {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
   font-size: 1.1rem;
-  color: var(--parchment);
+  letter-spacing: -0.01em;
+  color: #fff;
 }
 .gallery-overlay .gallery-cat {
   font-size: var(--fs-xs);
-  color: var(--brass);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  font-weight: 700;
   margin-top: 4px;
 }
 .gallery-overlay .gallery-actions {
@@ -66,28 +68,31 @@
 }
 .gallery-overlay .gallery-actions button {
   padding: 8px 14px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   font-size: 0.66rem;
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   cursor: pointer;
-  transition: all var(--duration-fast);
+  transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
 }
 .gallery-overlay .btn-add {
-  background: var(--brass);
-  color: var(--ink);
-  border: 1px solid var(--brass);
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
 }
 .gallery-overlay .btn-add:hover {
-  background: var(--brass-soft);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
 }
 .gallery-overlay .btn-view {
   background: transparent;
-  color: var(--ivory);
-  border: 1px solid var(--line);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 .gallery-overlay .btn-view:hover {
-  border-color: var(--brass);
-  color: var(--brass);
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Lightbox */
@@ -95,13 +100,15 @@
   position: fixed;
   inset: 0;
   z-index: 9990;
-  background: rgba(10, 8, 5, 0.96);
+  background: rgba(15, 16, 18, 0.94);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   visibility: hidden;
-  transition: all var(--duration-normal);
+  transition: opacity var(--duration-normal), visibility var(--duration-normal);
 }
 .lightbox.open {
   opacity: 1;
@@ -117,7 +124,7 @@
   max-height: 85vh;
   object-fit: contain;
   border-radius: var(--radius-sm);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
 .lightbox-close {
   position: absolute;
@@ -125,23 +132,23 @@
   right: 0;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  background: var(--glass);
-  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--duration-fast);
+  transition: background var(--duration-fast), border-color var(--duration-fast);
 }
 .lightbox-close:hover {
-  border-color: var(--brass);
-  transform: rotate(90deg);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 .lightbox-close svg {
   width: 16px;
   height: 16px;
-  stroke: var(--ivory);
+  stroke: #fff;
   stroke-width: 2;
 }
 .lightbox-nav {
@@ -150,17 +157,17 @@
   transform: translateY(-50%);
   width: 48px;
   height: 48px;
-  border-radius: 50%;
-  background: var(--glass);
-  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--duration-fast);
+  transition: background var(--duration-fast), border-color var(--duration-fast);
 }
-.lightbox-nav:hover { border-color: var(--brass); }
-.lightbox-nav svg { stroke: var(--ivory); stroke-width: 2; width: 20px; height: 20px; fill: none; }
+.lightbox-nav:hover { border-color: var(--accent); background: var(--accent); }
+.lightbox-nav svg { stroke: #fff; stroke-width: 2; width: 20px; height: 20px; fill: none; }
 .lightbox-prev { left: -70px; }
 .lightbox-next { right: -70px; }
 .lightbox-info {
@@ -171,16 +178,19 @@
   text-align: center;
 }
 .lightbox-info .lb-title {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
   font-size: 1.2rem;
-  color: var(--parchment);
+  letter-spacing: -0.01em;
+  color: #fff;
 }
 .lightbox-info .lb-cat {
   font-size: var(--fs-xs);
-  color: var(--brass);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  font-weight: 700;
   margin-top: 4px;
 }
 

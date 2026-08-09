@@ -7,10 +7,9 @@ import '../css/components.css';
 import '../css/loader.css';
 import '../css/cart.css';
 
-import { runLoader, initPageTransitions } from './loader.js';
+import { runLoader } from './loader.js';
 import { initCart } from './cart.js';
 import { initScrollAnimations } from './animations.js';
-import { initCanvasSequence } from './canvas-sequence.js';
 import { openWhatsApp, buildGeneralInquiry } from './whatsapp.js';
 
 /* ── Product Data (shared catalog — each with UNIQUE image) ── */
@@ -68,31 +67,6 @@ function initNav() {
   });
 }
 
-/* ── Custom Cursor ── */
-function initCursor() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-
-  const dot = document.createElement('div');
-  dot.className = 'cursor-dot';
-  const ring = document.createElement('div');
-  ring.className = 'cursor-ring';
-  document.body.appendChild(dot);
-  document.body.appendChild(ring);
-
-  let mx = 0, my = 0;
-  document.addEventListener('mousemove', (e) => {
-    mx = e.clientX;
-    my = e.clientY;
-    gsap.to(dot, { x: mx - 3, y: my - 3, duration: 0.1 });
-    gsap.to(ring, { x: mx - 18, y: my - 18, duration: 0.25 });
-  });
-
-  document.querySelectorAll('a, button, .gal-item, .product-card, .gallery-item').forEach(el => {
-    el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-    el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
-  });
-}
-
 /* ── Scroll Progress ── */
 function initScrollProgress() {
   const bar = document.querySelector('.scroll-progress');
@@ -123,30 +97,6 @@ function initWhatsAppFloat() {
     e.preventDefault();
     openWhatsApp(buildGeneralInquiry());
   });
-}
-
-/* ── Ray Burst Builder ── */
-export function buildRayBurst() {
-  const svg = document.getElementById('rayBurst');
-  if (!svg) return;
-  const cx = 100, cy = 100, rays = 48, rInner = 78, rOuterBase = 92;
-  for (let i = 0; i < rays; i++) {
-    const angle = (i / rays) * Math.PI * 2;
-    const variance = (i % 4 === 0) ? 10 : (i % 2 === 0 ? 4 : 0);
-    const rOuter = rOuterBase + variance;
-    const x1 = cx + rInner * Math.cos(angle);
-    const y1 = cy + rInner * Math.sin(angle);
-    const x2 = cx + rOuter * Math.cos(angle);
-    const y2 = cy + rOuter * Math.sin(angle);
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('x1', x1); line.setAttribute('y1', y1);
-    line.setAttribute('x2', x2); line.setAttribute('y2', y2);
-    svg.appendChild(line);
-  }
-  if (typeof gsap !== 'undefined') {
-    gsap.set(svg.querySelectorAll('line'), { opacity: 0 });
-    gsap.to(svg.querySelectorAll('line'), { opacity: 0.85, duration: 0.5, stagger: 0.014, ease: 'power1.out', delay: 0.15 });
-  }
 }
 
 /* ── FAQ Accordion ── */
@@ -247,19 +197,13 @@ export function boot(pageInit) {
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  buildRayBurst();
-
   function afterLoader() {
+    initNav();
     initScrollAnimations();
-    initCanvasSequence();
-    initCursor();
     initScrollProgress();
     initBackToTop();
     initWhatsAppFloat();
     initCart();
-
-    // Cinematic page transitions (mark-draw language, matches loader)
-    initPageTransitions();
 
     if (pageInit) pageInit();
   }

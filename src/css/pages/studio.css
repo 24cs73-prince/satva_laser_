@@ -1,12 +1,13 @@
 /* ═══════════════════════════════════════════════════════
-   SATVA LASER — Studio (About) Page
+   SATVA LASER — Studio (About) Page (light industrial)
    ═══════════════════════════════════════════════════════ */
 
 .studio-hero {
-  min-height: 65vh;
+  min-height: 62vh;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
+  position: relative;
 }
 .studio-hero-bg {
   position: absolute;
@@ -23,8 +24,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(0deg, var(--ink) 0%, rgba(20,16,11,0.7) 40%, rgba(20,16,11,0.4) 100%);
+  background: linear-gradient(0deg, var(--charcoal) 0%, rgba(20,22,25,0.72) 42%, rgba(20,22,25,0.42) 100%);
 }
 
 /* Story Section */
@@ -40,14 +40,13 @@
 .story-content p {
   font-size: 1.02rem;
   line-height: 1.8;
-  color: var(--ivory-dim);
-  font-weight: 300;
+  color: var(--body);
   margin-bottom: 20px;
 }
 .story-image {
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 20px 60px var(--shadow-deep);
+  box-shadow: var(--shadow-lg);
   border: 1px solid var(--line);
 }
 .story-image img {
@@ -63,23 +62,26 @@
   gap: 20px;
 }
 .material-card {
-  background: var(--glass);
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 32px 24px;
   text-align: center;
-  transition: all var(--duration-normal) var(--ease-out);
+  transition: border-color var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
 }
 .material-card:hover {
-  border-color: var(--brass);
+  border-color: var(--line-strong);
   transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 .material-card .material-icon {
   width: 56px;
   height: 56px;
   margin: 0 auto 18px;
-  border-radius: 50%;
-  background: rgba(198, 161, 91, 0.1);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
   border: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -88,20 +90,21 @@
 .material-card .material-icon svg {
   width: 24px;
   height: 24px;
-  stroke: var(--brass);
+  stroke: var(--accent);
   fill: none;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
 }
 .material-card h4 {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.2rem;
-  color: var(--parchment);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--ink);
   margin-bottom: 8px;
 }
 .material-card p {
   font-size: var(--fs-small);
-  color: var(--ivory-dim);
+  color: var(--body);
   line-height: 1.5;
 }
 
@@ -118,7 +121,7 @@
   top: 0;
   bottom: 0;
   width: 1px;
-  background: var(--line);
+  background: var(--line-strong);
 }
 .timeline-item {
   position: relative;
@@ -133,26 +136,28 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 2px solid var(--brass);
-  background: var(--ink);
+  border: 3px solid var(--accent);
+  background: #fff;
 }
 .timeline-item h4 {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
   font-size: 1.2rem;
-  color: var(--parchment);
+  color: var(--ink);
   margin-bottom: 6px;
 }
 .timeline-item .timeline-year {
   font-size: var(--fs-xs);
-  color: var(--brass);
-  font-weight: 600;
+  color: var(--accent);
+  font-weight: 700;
   letter-spacing: 0.1em;
   margin-bottom: 8px;
+  text-transform: uppercase;
 }
 .timeline-item p {
   font-size: var(--fs-small);
-  color: var(--ivory-dim);
+  color: var(--body);
   line-height: 1.6;
 }
 
@@ -168,11 +173,14 @@
   overflow: hidden;
   border: 1px solid var(--line);
   aspect-ratio: 16/10;
-  transition: all var(--duration-normal) var(--ease-out);
+  transition: border-color var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
 }
 .equipment-card:hover {
-  border-color: var(--brass);
+  border-color: var(--line-strong);
   transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 .equipment-card img {
   width: 100%;
@@ -180,23 +188,27 @@
   object-fit: cover;
   transition: transform 0.6s var(--ease-out);
 }
-.equipment-card:hover img { transform: scale(1.06); }
+.equipment-card:hover img { transform: scale(1.05); }
 .equipment-card .eq-label {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   padding: 20px;
-  background: linear-gradient(0deg, rgba(20,16,11,0.9), transparent);
+  background: linear-gradient(0deg, rgba(20,22,25,0.9), transparent);
 }
 .equipment-card .eq-label h4 {
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--parchment);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+  color: #fff;
   font-size: 1.1rem;
 }
 .equipment-card .eq-label p {
   font-size: var(--fs-xs);
-  color: var(--brass);
+  color: var(--accent);
   margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
 }
